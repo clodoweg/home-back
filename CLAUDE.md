@@ -160,7 +160,10 @@ Cycle d'une requête :
   tables et passe outre la RLS. Chaque table a donc la RLS activée **sans policy** (accès PostgREST
   fermé) : toute migration qui crée une table ajoute `ALTER TABLE "X" ENABLE ROW LEVEL SECURITY;`
   (vérifié par `__tests__/unit/rls-migrations.test.ts`), sinon le Security Advisor de Supabase
-  la signale et ses lignes sont lisibles avec la clé `anon`.
+  la signale et ses lignes sont lisibles avec la clé `anon`. En plus, `anon` et `authenticated`
+  n'ont aucun droit sur `public` (tables, séquences, fonctions), droits par défaut de `postgres`
+  compris (migration `20261209100000_revoke_data_api_grants`) : une table créée par Prisma n'en
+  reçoit pas. Les notices INFO « RLS Enabled No Policy » du Security Advisor sont donc voulues.
 - Le build ne lance pas les migrations : elles s'appliquent à part sur la base de prod
   (`npx prisma migrate deploy`) avec `DIRECT_URL`, le pooler Supabase en mode **session** (port
   5432) ; l'application utilise `DATABASE_URL`, le mode transaction (port 6543). Par le port 6543,
