@@ -155,6 +155,12 @@ Cycle d'une requête :
   est oublié.
 - Les en-têtes de sécurité (dont la CSP `default-src 'none'`) sont définis **uniquement** dans
   `next.config.ts`.
+- RLS : Supabase expose le schéma `public` par PostgREST aux rôles `anon` / `authenticated` (clé
+  publique par nature). Le back n'utilise pas cette API : Prisma se connecte en propriétaire des
+  tables et passe outre la RLS. Chaque table a donc la RLS activée **sans policy** (accès PostgREST
+  fermé) : toute migration qui crée une table ajoute `ALTER TABLE "X" ENABLE ROW LEVEL SECURITY;`
+  (vérifié par `__tests__/unit/rls-migrations.test.ts`), sinon le Security Advisor de Supabase
+  la signale et ses lignes sont lisibles avec la clé `anon`.
 - Le build ne lance pas les migrations : elles s'appliquent à part sur la base de prod
   (`npx prisma migrate deploy`) avec `DIRECT_URL`, le pooler Supabase en mode **session** (port
   5432) ; l'application utilise `DATABASE_URL`, le mode transaction (port 6543). Par le port 6543,
