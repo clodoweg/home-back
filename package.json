@@ -21,7 +21,7 @@
     "@upstash/redis": "^1.41.0",
     "date-fns": "^4.1.0",
     "next": "^16.4.6",
-    "prisma": "7.10.1",
+    "prisma": "8.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "web-push": "^4.0.0",
